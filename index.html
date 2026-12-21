@@ -51,38 +51,87 @@ body.touch #spd small{font-size:14px}body.touch #rpm{width:150px}
 #rot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:9;pointer-events:none;background:#000b;border:2px solid var(--o);padding:14px 22px;font-size:20px;text-align:center}
 @media (orientation:portrait){body.play.touch #rot{display:block}#stk:not(.on){display:none}}
 @media (max-height:560px){#menu{padding:10px 4vw 12px;overflow-y:auto;touch-action:pan-y}#menu h1{font-size:min(10vh,48px);margin-bottom:2px}#menu h1 br{display:none}#menu p{display:none}#cards{gap:8px;margin-bottom:10px}.card{width:min(42vw,240px);padding:8px 12px}.card em,.bar{display:none}.card b{font-size:22px}button{font-size:18px;padding:9px 18px}button.alt{font-size:15px}#keys{display:none}#cr{margin-top:6px;font-size:10px}#garage{top:2vh;max-height:92vh}}
-#gfx{position:fixed;inset:0;display:none;z-index:10;background:#000a;color:var(--t);align-items:center;justify-content:center}
-#gfx>div{background:#1b1210;border:2px solid var(--o);padding:16px 20px;width:min(560px,90vw);max-height:88%;overflow-y:auto;touch-action:pan-y}
-#gfx h2{margin:0 0 8px}#gfx section{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
-#gfx p{display:flex;gap:4px;margin:0;flex-wrap:wrap}#gfx p button{font-size:15px;padding:5px 12px}#gfx button.sel{background:var(--o);color:#1b1210}
-#gfx small{display:block;margin:8px 0;opacity:.75}#gfx .warn{color:var(--o);opacity:1}
+#gfx{position:fixed;inset:0;display:none;z-index:10;background:#04070fcc;color:var(--t);align-items:center;justify-content:center;font-family:Oswald,sans-serif;--u:min(1vh,.448vw);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#gfx>div{display:flex;flex-direction:column;width:min(96vw,calc(var(--u)*150));max-height:calc(100% - var(--u)*6);background:#0a0f1cf5;border:1px solid #ffffff26;border-top:4px solid #ffc21a;border-radius:14px;box-shadow:0 20px 60px #000c;overflow:hidden;touch-action:pan-y}
+#gfx header{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.2) calc(var(--u)*3);border-bottom:1px solid #ffffff1a}
+#gfx h2{margin:0;font-size:max(18px,calc(var(--u)*5));font-weight:700;letter-spacing:.03em}
+#gfx #gx{width:calc(var(--u)*7);height:calc(var(--u)*7);min-width:34px;min-height:34px;padding:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:max(14px,calc(var(--u)*3));font-weight:500}
+#gfx #gx:hover{background:#ffc21a;color:#1a1200}
+#gfx main{flex:1;overflow-y:auto;padding:calc(var(--u)*1) calc(var(--u)*3) calc(var(--u)*2);touch-action:pan-y}
+#gfx h3{margin:calc(var(--u)*2.2) 0 calc(var(--u)*.6);font-size:max(12px,calc(var(--u)*2.6));font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#ffc21a}
+#gfx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--u)*44)),1fr));gap:calc(var(--u)*1.2) calc(var(--u)*3)}
+#gfx section{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*.8);margin:calc(var(--u)*.8) 0;min-width:0}
+#gfx section>span{font-size:max(12px,calc(var(--u)*2.8));color:#ffffffbf}
+#gfx section.pre{margin-top:calc(var(--u)*2)}#gfx section.pre>span{font-size:max(13px,calc(var(--u)*3.2));color:#fff;font-weight:600}
+#gfx p{display:flex;gap:0;margin:0;background:#ffffff12;border-radius:8px;padding:3px}
+#gfx p button{flex:1;min-width:0;font:500 max(12px,calc(var(--u)*2.8)) Oswald,sans-serif;padding:calc(var(--u)*.8) calc(var(--u)*.6);background:transparent;color:#ffffffcc;border-radius:6px}
+#gfx p button:hover{background:#ffffff1a}
+#gfx section.pre p button{font-size:max(14px,calc(var(--u)*3.4));padding:calc(var(--u)*1.2) 0}
+#gfx button.sel,#gfx button.sel:hover{background:linear-gradient(180deg,#ffe25a,#ff9d00);color:#1a1200;font-weight:700}
+#gfx small{display:block;margin:calc(var(--u)*1.6) 0 0;font-size:max(11px,calc(var(--u)*2.4));opacity:.7}#gfx .warn{color:#ffc21a;opacity:1}
+#gfx footer{padding:calc(var(--u)*1.4) calc(var(--u)*3);border-top:1px solid #ffffff1a;display:flex;justify-content:flex-end}
+#gfx #gd{font:700 max(16px,calc(var(--u)*4)) Oswald,sans-serif;padding:calc(var(--u)*1.6) calc(var(--u)*9);border-radius:8px;background:linear-gradient(180deg,#ffe25a,#ff9d00);color:#1a1200}
 #fps{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);font-size:13px;opacity:.7;color:#fff;pointer-events:none;z-index:5}
-/* меню как в мобильных гонках */
-#menu{--u:min(1vh,.448vw);--o:#ffc21a;--t:#fff;color:#fff;font-family:Oswald,sans-serif;padding:0;overflow:hidden;background:linear-gradient(90deg,#060a14d9,#060a1400 32%,#060a1400 68%,#060a1499),linear-gradient(0deg,#060a14d9,#060a1400 34%,#060a1400 78%,#060a14b0)}
+/* ===== новое меню ===== */
+#menu{--u:min(1vh,.448vw);--o:#ffc21a;--o2:#ff8a00;--t:#fff;--glass:#0a0f1ccc;--line:#ffffff1f;color:#fff;font-family:Oswald,sans-serif;padding:0;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 55%,#0000 45%,#04070f99 100%),linear-gradient(180deg,#04070fb3 0,#04070f00 24%,#04070f00 60%,#04070fcc 100%)}
 body.play #menu{display:none}
-#menu p,#sec,#cr,#keys,#gfxb,#menu h1 br,.card em,.card .bar{display:none!important}
+#menu p,#sec,#cr,#keys,#gfxb,#menu h1 br,.card em{display:none!important}
 #menu .row,#cards{display:contents}
 #menu h1,#nl,#net,#money,.fab,.card,#menu .row button,#menu #inv{position:absolute;box-sizing:border-box;margin:0}
-#menu h1{top:calc(var(--u)*3);left:50%;transform:translateX(-50%) skewX(-10deg);white-space:nowrap;font-size:calc(var(--u)*9);line-height:1.1;font-weight:700;color:#fff;text-shadow:3px 3px 0 #000a,0 0 14px #ffc21a88}
-#nl{left:calc(var(--u)*3);top:calc(var(--u)*3);height:calc(var(--u)*10);display:flex;align-items:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*2);background:#0c1220d9;border-left:4px solid #ffc21a;font-size:calc(var(--u)*3.2)}
-#nick{width:calc(var(--u)*34);height:calc(var(--u)*7);padding:0 calc(var(--u)*2);border:1px solid #fff4;border-radius:4px;background:#0008;color:#fff;font:600 max(13px,calc(var(--u)*4)) Oswald,sans-serif;user-select:text;-webkit-user-select:text;touch-action:manipulation}
-#net{left:calc(var(--u)*3);top:calc(var(--u)*15);font-size:max(10px,calc(var(--u)*2.8));color:#cfe0ff}#net::before{content:'● ';color:#2dff8a}
-#money{top:calc(var(--u)*3);right:calc(var(--u)*27);height:calc(var(--u)*9);line-height:calc(var(--u)*9);padding:0 calc(var(--u)*4);background:#0c1220d9;border-right:4px solid #ffc21a;font-size:calc(var(--u)*4.5);color:#ffd34d}
-.fab{top:calc(var(--u)*3);width:calc(var(--u)*9);height:calc(var(--u)*9);padding:0;border:1px solid #fff5;border-radius:6px;background:#0c1220d9;color:#fff;font-size:calc(var(--u)*4.5)}
-#gear{right:calc(var(--u)*14)}#fs{right:calc(var(--u)*3)}
-#menu .row #gb,#menu .row #as,#menu #inv{left:calc(var(--u)*3);width:calc(var(--u)*46);height:calc(var(--u)*11);padding:0 calc(var(--u)*2.5);text-align:left;border:0;border-left:4px solid #ffc21a;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#141c30f2,#141c3099);color:#fff;font:600 calc(var(--u)*3.6)/1.1 Oswald,sans-serif}
-#menu .row #gb{top:calc(var(--u)*24)}#menu .row #as{top:calc(var(--u)*37)}#menu #inv{top:calc(var(--u)*50)}
-#gb::before{content:'🔧  '}#as::before{content:'🎯  '}#inv::before{content:'👥  '}
-.card,.card.on{bottom:calc(var(--u)*4);left:calc(var(--u)*3);width:calc(var(--u)*40);height:calc(var(--u)*23);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:2px solid #fff3;border-radius:8px;background:#0c1220e0;color:#fff;font-size:calc(var(--u)*3.8)}
-.card+.card{left:calc(var(--u)*45)}
-.card.on{border-color:#ffc21a;background:linear-gradient(#0c1220e0,#5a4200e6);box-shadow:0 0 16px #ffc21a88}
-.card img{width:92%;height:68%;object-fit:contain}
-#menu .row #go,#menu .row #mp{right:calc(var(--u)*3);width:calc(var(--u)*66);border-radius:8px;transform:skewX(-8deg);font-family:Oswald,sans-serif}
-#menu .row #go{bottom:calc(var(--u)*4);height:calc(var(--u)*19);border:0;background:linear-gradient(#ffe25a,#ff9d00);color:#1a1200;font-size:calc(var(--u)*9);font-weight:700;text-align:center;box-shadow:0 0 24px #ffab0099}
-#go::after{content:' ▶▶';font-size:.6em}
-#menu .row #mp{bottom:calc(var(--u)*25);height:calc(var(--u)*12);border:2px solid #fff6;background:#141c30f0;color:#fff;font-size:calc(var(--u)*3.6);text-align:center}
-#mp::before{content:'🗺️  '}#mp::after{content:'  ⟳';color:#ffc21a}
-#garage{position:fixed;background:#0c1220f5;border-color:#ffc21a;border-radius:10px;text-align:left;z-index:3}
+#menu button{transition:transform .15s,border-color .15s,background .15s,filter .15s}
+/* логотип */
+#menu h1{top:calc(var(--u)*2.5);left:50%;transform:translateX(-50%) skewX(-10deg);white-space:nowrap;font-size:calc(var(--u)*9.5);line-height:1;font-weight:700;letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 #000b,0 0 18px #ffc21a77}
+#menu h1::after{content:'';display:block;height:calc(var(--u)*.8);margin-top:calc(var(--u)*1);background:linear-gradient(90deg,#0000,var(--o),#0000)}
+/* игрок */
+#nl{left:calc(var(--u)*3);top:calc(var(--u)*3);height:calc(var(--u)*9);display:flex;align-items:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*1.5) 0 calc(var(--u)*2.5);background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--o);border-radius:0 10px 10px 0;font-size:calc(var(--u)*2.8);color:#ffffffb0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#nick{width:calc(var(--u)*28);height:calc(var(--u)*6);padding:0 calc(var(--u)*2);border:1px solid #fff3;border-radius:6px;background:#0007;color:#fff;font:600 max(13px,calc(var(--u)*3.6)) Oswald,sans-serif;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#nick:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 2px #ffc21a44}
+#net{left:calc(var(--u)*3);top:calc(var(--u)*13.5);font-size:max(10px,calc(var(--u)*2.7));color:#cfe0ff;text-shadow:0 1px 4px #000}#net::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#2dff8a;box-shadow:0 0 8px #2dff8a;margin-right:.5em}
+/* деньги и кнопки справа */
+#money{top:calc(var(--u)*3);right:calc(var(--u)*25);height:calc(var(--u)*9);line-height:calc(var(--u)*9);padding:0 calc(var(--u)*3.5);background:var(--glass);border:1px solid var(--line);border-right:4px solid var(--o);border-radius:10px 0 0 10px;font-size:calc(var(--u)*4.4);font-weight:700;color:#ffd34d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fab{top:calc(var(--u)*3);width:calc(var(--u)*9);height:calc(var(--u)*9);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--glass);color:#fff;font-size:calc(var(--u)*4.5)}
+.fab:hover{border-color:var(--o);color:var(--o)}
+#gset{right:calc(var(--u)*14)}#fs{right:calc(var(--u)*3)}
+/* левый список действий */
+#menu .row #gb,#menu .row #as,#menu #inv{left:calc(var(--u)*3);width:calc(var(--u)*48);height:calc(var(--u)*10);padding:0 calc(var(--u)*3) 0 calc(var(--u)*14);text-align:left;border:1px solid var(--line);border-radius:10px;background:linear-gradient(90deg,#141c30e6,#141c30a6);color:#fff;font:600 calc(var(--u)*3.4)/1.05 Oswald,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#menu .row #gb{top:calc(var(--u)*22)}#menu .row #as{top:calc(var(--u)*34)}#menu #inv{top:calc(var(--u)*46)}
+#gb::before,#as::before,#inv::before,#mp::before{content:'';position:absolute;left:calc(var(--u)*2);top:50%;width:calc(var(--u)*7);height:calc(var(--u)*7);margin-top:calc(var(--u)*-3.5);border-radius:8px;background:#ffc21a26 center/60% no-repeat;border:1px solid #ffc21a66}
+#gb::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc21a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.4-.6-.6-2.4z'/%3E%3C/svg%3E")}
+#as::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc21a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 1v4M12 19v4M1 12h4M19 12h4'/%3E%3C/svg%3E")}
+#inv::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc21a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M17 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2.2.7 3.5 2.6 3.5 5.7'/%3E%3C/svg%3E")}
+#mp::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc21a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
+#gb::after,#as::after,#inv::after{content:'›';position:absolute;right:calc(var(--u)*3);top:50%;transform:translateY(-52%);font-size:calc(var(--u)*6);color:var(--o);opacity:.7}
+#menu .row #gb:hover,#menu .row #as:hover,#menu #inv:hover,#menu .row #mp:hover{border-color:var(--o);background:linear-gradient(90deg,#26304aee,#1a2238b0);transform:translateX(calc(var(--u)*.8))}
+/* выбор машины */
+.card,.card.on{bottom:calc(var(--u)*4);left:calc(var(--u)*3);width:calc(var(--u)*48);height:calc(var(--u)*36);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:calc(var(--u)*1.5) calc(var(--u)*3) calc(var(--u)*2);border:1px solid var(--line);border-radius:12px;background:var(--glass);color:#fff;font-size:calc(var(--u)*3.8);overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .15s,box-shadow .15s,transform .15s,background .15s}
+.card+.card{left:calc(var(--u)*54)}
+.card:hover{border-color:#ffc21a99;transform:translateY(calc(var(--u)*-.6))}
+.card.on{border-color:var(--o);background:linear-gradient(180deg,#0a0f1ccc,#4d3800cc);box-shadow:0 0 0 1px var(--o),0 0 22px #ffc21a66}
+.card.on::after{content:'✓';position:absolute;top:calc(var(--u)*1.5);right:calc(var(--u)*1.5);width:calc(var(--u)*4.5);height:calc(var(--u)*4.5);border-radius:50%;background:var(--o);color:#1a1200;font-size:calc(var(--u)*3);font-weight:700;display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:calc(var(--u)*12);object-fit:contain;filter:drop-shadow(0 4px 6px #000a)}
+.card b{display:block;margin:0 0 calc(var(--u)*1.4);line-height:1.1;text-align:center;font-size:calc(var(--u)*4.4);font-weight:700;letter-spacing:.03em}
+.card .bar{display:flex!important;align-items:center;margin:calc(var(--u)*.8) 0 0;line-height:1;font-size:max(9px,calc(var(--u)*2.3));color:#ffffffb8}
+.card .bar span{width:calc(var(--u)*21);opacity:1;text-transform:uppercase;letter-spacing:.06em}
+.card .bar i{flex:1;height:calc(var(--u)*1);border-radius:2px;background:#ffffff22}
+.card .bar u{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--o2),var(--o))}
+/* карта и старт */
+#menu .row #go,#menu .row #mp{right:calc(var(--u)*3);width:calc(var(--u)*62);font-family:Oswald,sans-serif}
+#menu .row #mp{bottom:calc(var(--u)*26);height:calc(var(--u)*10);padding:0 calc(var(--u)*10) 0 calc(var(--u)*12);text-align:left;border:1px solid var(--line);border-radius:10px;background:linear-gradient(90deg,#141c30e6,#141c30a6);color:#fff;font-size:calc(var(--u)*3.4);font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#mp::before{left:calc(var(--u)*2)}
+#mp::after{content:'⟳';position:absolute;right:calc(var(--u)*3.5);top:50%;transform:translateY(-52%);font-size:calc(var(--u)*5);color:var(--o)}
+#menu .row #go{bottom:calc(var(--u)*4);height:calc(var(--u)*19);border:0;border-radius:12px;background:linear-gradient(180deg,#ffe25a,#ff9d00);color:#1a1200;font-size:calc(var(--u)*9.5);font-weight:700;letter-spacing:.04em;text-align:center;transform:skewX(-8deg);box-shadow:0 6px 0 #a85a00,0 0 28px #ffab0099;animation:goPulse 2.4s ease-in-out infinite}
+#go::after{content:' ▶▶';font-size:.55em;vertical-align:.1em}
+#menu .row #go:hover{filter:brightness(1.08);transform:skewX(-8deg) translateY(calc(var(--u)*-.5))}
+#menu .row #go:active{transform:skewX(-8deg) translateY(calc(var(--u)*.6));box-shadow:0 2px 0 #a85a00,0 0 18px #ffab0099}
+@keyframes goPulse{50%{box-shadow:0 6px 0 #a85a00,0 0 44px #ffab00cc}}
+@media (prefers-reduced-motion:reduce){#menu .row #go{animation:none}}
+#menu button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#garage{box-sizing:border-box;position:fixed;top:calc(var(--u)*14);right:calc(var(--u)*3);left:auto;width:calc(var(--u)*62);max-height:calc(var(--u)*46);background:#0a0f1cf2;border:1px solid #ffc21a;border-radius:12px;text-align:left;z-index:3;padding:calc(var(--u)*2) calc(var(--u)*3);box-shadow:0 10px 40px #000a}
+#garage h2{font-size:calc(var(--u)*4);margin:0}#garage .mn{font-size:calc(var(--u)*4.4)}#garage .spec{font-size:calc(var(--u)*2.8)}
+#garage .up{padding:calc(var(--u)*1.2) 0}#garage .up b{font-size:calc(var(--u)*3.2)}#garage .up small{font-size:calc(var(--u)*2.4)}#garage .pips{font-size:calc(var(--u)*2.4)}
+#garage .up button{font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*2);min-width:calc(var(--u)*15);border-radius:6px}
+#garage .sw i{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:6px}
 #onl{position:fixed;left:max(14px,env(safe-area-inset-left));top:96px;font-size:14px;color:#38e8ff;text-shadow:0 1px 4px #000;pointer-events:none;display:none}
 body.play #onl{display:block}
 #bb,#bt{position:fixed;left:50%;transform:translateX(-50%);display:none;z-index:6;font:600 15px Oswald,sans-serif;color:#fff;background:#120a30d9;border:2px solid #ff3fa4;border-radius:18px;padding:4px 16px;text-align:center;white-space:pre}
@@ -93,7 +142,7 @@ body.play #onl{display:block}
 <div class="hud" id="hint">W/S газ и тормоз · A/D руль · Пробел ручник · R сброс · Esc меню</div>
 <div id="menu"><h1>ЖИГУЛИ <br>ДРИФТ</h1><p>Выбери машину и выходи на трассу. Держи занос подольше, чтобы набрать множитель.</p>
 <div id="money"></div><div id="cards"></div><div id="sec">Выбери локацию</div><div class="row"><button id="go">Поехать</button><button class="alt" id="gfxb">Графика</button><button class="alt" id="as"></button><button class="alt" id="mp"></button><button class="alt" id="gb">Тюнинг</button></div>
-<label id="nl">Твоё имя <input id="nick" maxlength="12" autocomplete="off"></label><button class="alt" id="inv">Пригласить друга</button><div id="net">Онлайн: подключение…</div><div id="garage"></div><button class="fab" id="gear" aria-label="Настройки">⚙</button><button class="fab" id="fs" aria-label="На весь экран">⛶</button><div id="cr">3D-модель: <a href="https://sketchfab.com/3d-models/lada-zhiguli-riva-1058625a0f8940c9871e3f252140422e" target="_blank" rel="noopener">Lada Zhiguli (Riva)</a> — rtrule, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Модель адаптирована для игры.<br>Карта: <a href="https://sketchfab.com/3d-models/car-driving-simulator-sf-san-francisco-0946b7d4e9fb47929415d071da893ae0" target="_blank" rel="noopener">car driving simulator sf - san francisco</a> — amogusstrikesback2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Карта обрезана и оптимизирована.</div><div id="keys">W/S газ и тормоз · A/D руль · Пробел ручник · R сброс · Esc меню · геймпад тоже работает</div></div>
+<label id="nl">Твоё имя <input id="nick" maxlength="12" autocomplete="off"></label><button class="alt" id="inv">Пригласить друга</button><div id="net">Онлайн: подключение…</div><div id="garage"></div><button class="fab" id="gset" aria-label="Настройки графики">⚙</button><button class="fab" id="fs" aria-label="На весь экран">⛶</button><div id="cr">3D-модель: <a href="https://sketchfab.com/3d-models/lada-zhiguli-riva-1058625a0f8940c9871e3f252140422e" target="_blank" rel="noopener">Lada Zhiguli (Riva)</a> — rtrule, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Модель адаптирована для игры.<br>Карта: <a href="https://sketchfab.com/3d-models/car-driving-simulator-sf-san-francisco-0946b7d4e9fb47929415d071da893ae0" target="_blank" rel="noopener">car driving simulator sf - san francisco</a> — amogusstrikesback2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Карта обрезана и оптимизирована.</div><div id="keys">W/S газ и тормоз · A/D руль · Пробел ручник · R сброс · Esc меню · геймпад тоже работает</div></div>
 <div id="tp"><div id="zl"></div><div id="stk"><b>◀</b><i id="knob"></i><b>▶</b></div>
 <div class="pb" id="bh" data-k="h">РУЧНИК</div><div class="pb" id="bd" data-k="d">ТОРМОЗ</div><div class="pb" id="bu" data-k="u">ГАЗ</div>
 <div class="mb" id="bm" title="Меню">☰</div><div class="mb" id="br" title="Сброс на старт">↺</div><div class="mb" id="bc" title="Камера (C)">📷</div></div>
@@ -525,10 +574,19 @@ const aa0=GFX.aa;
 function gpu(){try{const g=R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch(e){return'неизвестно'}}
 function saveGfx(){try{localStorage.setItem('zhGfx',JSON.stringify(GFX))}catch(e){}dyn=1;applyGfx();drawGfx()}
 function drawGfx(){const b=(a,t,on)=>`<button class="alt${on?' sel':''}" ${a}>${t}</button>`,name=gpu();
- $('gfx').innerHTML='<div><h2>Графика</h2><section><span>Качество</span><p>'+[['low','Низкое'],['mid','Среднее'],['high','Высокое']].map(([k,t])=>b(`data-p="${k}"`,t,Object.keys(PRE[k]).every(x=>PRE[k][x]===GFX[x]))).join('')+'</p></section>'+OPT.map(([k,t,v])=>`<section><span>${t}</span><p>`+v.map(([n,l])=>b(`data-k="${k}" data-v="${n}"`,l,GFX[k]===n)).join('')+'</p></section>').join('')+
- (GFX.aa!==aa0?'<small>Сглаживание изменится после перезагрузки страницы.</small>':'')+`<small>Видеокарта: ${name.replace(/[<>&]/g,'')}</small>`+(/swiftshader|llvmpipe|software|basic render/i.test(name)?'<small class="warn">Браузер рисует без видеокарты. Включи аппаратное ускорение в настройках браузера.</small>':'')+'<button id="gx">Готово</button></div>'}
-$('gfxb').onclick=()=>{drawGfx();$('gfx').style.display='flex'};
-$('gfx').onclick=e=>{const t=e.target,d=t.dataset;if(t.id==='gx'){$('gfx').style.display='none';return}if(d.p)Object.assign(GFX,PRE[d.p]);else if(d.k)GFX[d.k]=+d.v;else return;saveGfx()};
+ const sec=([k,t,v])=>`<section><span>${t}</span><p>`+v.map(([n,l])=>b(`data-k="${k}" data-v="${n}"`,l,GFX[k]===n)).join('')+'</p></section>';
+ const G=ks=>OPT.filter(o=>ks.includes(o[0])).map(sec).join('');
+ const soft=/swiftshader|llvmpipe|software|basic render/i.test(name);
+ $('gfx').innerHTML='<div><header><h2>Настройки графики</h2><button id="gx" aria-label="Закрыть">✕</button></header><main>'+
+ '<section class="pre"><span>Качество</span><p>'+[['low','Низкое'],['mid','Среднее'],['high','Высокое']].map(([k,t])=>b(`data-p="${k}"`,t,Object.keys(PRE[k]).every(x=>PRE[k][x]===GFX[x]))).join('')+'</p></section>'+
+ '<h3>Картинка</h3><div class="grid">'+G(['res','shadow','smoke','lights','simple','aa'])+'</div>'+
+ '<h3>Производительность</h3><div class="grid">'+G(['auto','fps'])+'</div>'+
+ '<h3>Игра</h3><div class="grid">'+G(['sens','tod'])+'</div>'+
+ (GFX.aa!==aa0?'<small>Сглаживание изменится после перезагрузки страницы.</small>':'')+
+ `<small>Видеокарта: ${name.replace(/[<>&]/g,'')}</small>`+(soft?'<small class="warn">Браузер рисует без видеокарты. Включи аппаратное ускорение в настройках браузера.</small>':'')+
+ '</main><footer><button id="gd">Готово</button></footer></div>'}
+$('gfxb').onclick=()=>{drawGfx();$('gfx').style.display='flex'};$('gset').onclick=()=>$('gfxb').click();
+$('gfx').onclick=e=>{const t=e.target,d=t.dataset;if(t.id==='gx'||t.id==='gd'){$('gfx').style.display='none';return}if(d.p)Object.assign(GFX,PRE[d.p]);else if(d.k)GFX[d.k]=+d.v;else return;saveGfx()};
 addEventListener('keydown',e=>{if(e.code==='Escape')$('gfx').style.display='none'});
 // ===== ТЮНИНГ: ВНЕШНИЙ ВИД =====
 const COS=[['sp','Спойлер',3000,['Нет','Есть']],['neon','Неон',5000,['Нет','Розовый','Голубой','Зелёный']],['tint','Тонировка',2000,['Нет','Есть']],['low','Занижение',2500,['Нет','Есть']],['rim','Диски',1500,['Заводские','Золото','Чёрные','Красные']]];
